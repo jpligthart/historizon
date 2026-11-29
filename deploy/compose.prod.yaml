@@ -28,6 +28,10 @@ services:
 
   web:
     container_name: historizon-web
+    environment:
+      UMAMI_SCRIPT_URL: ${UMAMI_SCRIPT_URL:-}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      UMAMI_DOMAINS: ${UMAMI_DOMAINS:-}
     image: ${IMAGE_REGISTRY}/historizon-web:${IMAGE_TAG:-latest}
     pull_policy: always
     restart: unless-stopped

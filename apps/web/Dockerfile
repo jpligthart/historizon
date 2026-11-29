@@ -28,5 +28,6 @@ LABEL org.opencontainers.image.title="historizon-web" \
 COPY LICENSE /usr/share/licenses/historizon/LICENSE
 
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=755 apps/web/docker-entrypoint.d/40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 EXPOSE 8080

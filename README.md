@@ -46,6 +46,36 @@ Multi-arch image push (needs `IMAGE_REGISTRY` in `.env`):
 npm run docker:push
 ```
 
+## Umami analytics (optional)
+
+Add your site in your own Umami server and copy the script URL and website ID
+from its tracking code into `.env`:
+
+```dotenv
+UMAMI_SCRIPT_URL=https://stats.example.com/script.js
+UMAMI_WEBSITE_ID=your-website-id
+UMAMI_DOMAINS=history.example.com
+```
+
+`UMAMI_DOMAINS` is optional: it restricts tracking to the listed hostnames
+(comma-separated, including `www` separately if used). Leave either the script
+URL or website ID empty to disable analytics. The script URL must be reachable
+by visitors' browsers; use HTTPS when the site is served over HTTPS.
+
+Both Compose files pass these public settings to the web container at runtime.
+After changing them, recreate the container with `docker compose up -d web`
+(for production, use your usual Compose file and env-file options). The first
+deployment of this feature needs a newly built web image; subsequent setting
+changes do not require rebuilding it.
+
+For local Vite development or standalone static builds, set the corresponding
+`VITE_UMAMI_SCRIPT_URL`, `VITE_UMAMI_WEBSITE_ID` and optional `VITE_UMAMI_DOMAINS`
+in the repository-root `.env`, then restart Vite or rebuild the static site.
+These values are public browser configuration; no Umami API token is needed.
+The [Umami tracker](https://docs.umami.is/docs/guides/track-single-page-apps)
+automatically records pageviews and client-side navigation. This integration
+does not add custom timeline or search events.
+
 ## Data
 
 - First API start auto-seeds a small curated set if the DB is empty.

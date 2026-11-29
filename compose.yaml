@@ -29,6 +29,10 @@ services:
 
   web:
     container_name: historizon-web
+    environment:
+      UMAMI_SCRIPT_URL: ${UMAMI_SCRIPT_URL:-}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      UMAMI_DOMAINS: ${UMAMI_DOMAINS:-}
     build:
       context: .
       dockerfile: apps/web/Dockerfile
